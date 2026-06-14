@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mariadb:10.6
+    container_name: simbar-mysql
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: db_simbar
+      MARIADB_USER: simbar
+      MARIADB_PASSWORD: simbar123
+    ports:
+      - "3306:3306"
+    volumes:
+      - simbar_mysql_data:/var/lib/mysql
+      - ./db_simbar.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  simbar_mysql_data:
